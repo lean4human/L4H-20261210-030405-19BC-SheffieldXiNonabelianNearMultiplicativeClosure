@@ -24,6 +24,30 @@
           "value": "这道题询问在任意有限群中，乘积落到子集之外的比例能否线性控制该子集与某个子群的偏差。作者指出，这一推广可用于将定理 4 的参数界推广到任意有限凯莱图。"
         }
       },
+      "review": {
+        "boundary_cases": "The probability domain excludes S empty. Singletons, the trivial group, diagonal pairs, equality at the threshold and every positive ε are covered.",
+        "correspondence": {
+          "conclusion": "There exists one subgroup H with |H| ≤ (1 + Kε)|S| and |H ∩ S| ≥ (1 − Kε)|S|.",
+          "correspondence": "Nat.card counts the successful subtype and the subset. Casting to the reals and multiplying the probability inequality by positive |S|² yields exactly the threshold in Target.lean. The subgroup quantifier and final conjunction express the two estimates.",
+          "definitions": "Independent uniform sampling from nonempty S gives |S|² ordered pairs. Successful pairs satisfy ab ∈ S in the group law. H is a subgroup of G and H ∩ S is the common carrier.",
+          "hypotheses": "Choose one positive real K first. For each finite group, each nonempty subset S and each real ε > 0, assume that the ratio of successful ordered pairs is at least 1 − ε.",
+          "reviewer": "site-review-DL1TkEj1F0EvYFiYK8vHeFTscAhRJixHAij5Go-gQxs",
+          "scope": "The target registers the original question about the linear estimates of Lemma 1 in every finite group. The graph parameter bound of Theorem 4 and Conjecture 1 concern distinct propositions.",
+          "source_statement": "Lemma 1 in Section 1.1, page 2 gives the probability threshold and two linear bounds. Its following paragraph and the final paragraph of Section 4.2 on page 9 ask for the extension to arbitrary finite groups."
+        },
+        "dependencies": "The source is the fixed 19 July 2025 arXiv v1. The target uses Mathlib group and subgroup definitions, real arithmetic and finite cardinality. Its declaration is wishpool_target_prop.",
+        "domains": "The ambient object has a finite carrier and a Group instance. Subsets are arbitrary nonempty sets of that carrier, and the error and constant are positive real numbers.",
+        "evidence": {
+          "audit_sha256": "ba372bfd52f80be22f76940798cce1104f2b0273488393e863f2d15952746b07",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83c85362f3f7e8fbbca64e45fc1476fceaec29c27ccad1a4c172854b466e5cc1"
+        },
+        "nonvacuity": "For any finite group take S = G, so all ordered pairs are successful. Then H = G meets both estimates even for arbitrarily small positive ε.",
+        "preparer": "site-publication-f196d6c4f31f0491e0e7981c05cba26c075e89ac",
+        "reviewer": "site-review-DL1TkEj1F0EvYFiYK8vHeFTscAhRJixHAij5Go-gQxs",
+        "source_sha256": "d93f84fc200bd2287737c1da387b6e865f87f927b11c0bafa20041fbb0ea4a68",
+        "target_digest": "51d1418bc56a60ca42c73f62913f4e52f54cdbbb06fa454858adcb0659af7187"
+      },
       "source": {
         "authors": [
           "Nathan S. Sheffield",
@@ -35,7 +59,7 @@
         "revision": "f196d6c4f31f0491e0e7981c05cba26c075e89ac",
         "sha256": "d93f84fc200bd2287737c1da387b6e865f87f927b11c0bafa20041fbb0ea4a68"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51d1418bc56a60ca42c73f62913f4e52f54cdbbb06fa454858adcb0659af7187"
     }
   }
