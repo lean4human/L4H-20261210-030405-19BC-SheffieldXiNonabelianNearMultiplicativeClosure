@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-030405-19BC-SheffieldXiNonabelianNearMultiplicativeClosure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there an absolute constant $K>0$ with the following property? Let $G$ be any finite group, let $S\\subseteq G$ be nonempty, and let $\\varepsilon>0$. Suppose that\n$$\n\\frac{\\bigl|\\{(a,b)\\in S\\times S:ab\\in S\\}\\bigr|}{|S|^2}\\ge 1-\\varepsilon.\n$$\nMust there be a subgroup $H\\le G$ satisfying\n$$\n|H|\\le (1+K\\varepsilon)|S|\n\\qquad\\text{and}\\qquad\n|H\\cap S|\\ge (1-K\\varepsilon)|S|.\n$$",
+          "title": "Nearly multiplicatively closed sets in finite groups (Sheffield–Xi Lemma 1)",
+          "value": "The question asks whether the proportion of products that leave a subset controls its deviation from a subgroup linearly in every finite group. The authors identify this extension as a route to the parameter bound of Theorem 4 for arbitrary finite Cayley graphs."
+        },
+        "zh": {
+          "statement": "是否存在绝对常数 $K>0$，使下述结论成立？设 $G$ 为任意有限群，$S\\subseteq G$ 非空，$\\varepsilon>0$。假设\n$$\n\\frac{\\bigl|\\{(a,b)\\in S\\times S:ab\\in S\\}\\bigr|}{|S|^2}\\ge 1-\\varepsilon.\n$$\n是否必存在子群 $H\\le G$，满足\n$$\n|H|\\le (1+K\\varepsilon)|S|,\\qquad\n|H\\cap S|\\ge (1-K\\varepsilon)|S|.\n$$",
+          "title": "有限群中近乎乘法封闭的集合（Sheffield–Xi 引理 1 的推广）",
+          "value": "这道题询问在任意有限群中，乘积落到子集之外的比例能否线性控制该子集与某个子群的偏差。作者指出，这一推广可用于将定理 4 的参数界推广到任意有限凯莱图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nathan S. Sheffield",
+          "Zoe Xi"
+        ],
+        "locator": "arXiv:2507.14473v1, §4.2, final paragraph after the proof of Lemma 1, printed and PDF p. 9. §1.1, Lemma 1 and the paragraph immediately after it, printed and PDF p. 2.",
+        "path": "README.md",
+        "prior_credit": "Sheffield and Xi give the linear bounds for finite abelian groups in Lemma 1 on p. 2 and prove that case in §4.2 on p. 9.",
+        "revision": "f196d6c4f31f0491e0e7981c05cba26c075e89ac",
+        "sha256": "d93f84fc200bd2287737c1da387b6e865f87f927b11c0bafa20041fbb0ea4a68"
+      },
+      "state": "preparing",
+      "target_digest": "51d1418bc56a60ca42c73f62913f4e52f54cdbbb06fa454858adcb0659af7187"
+    }
+  }
 }
