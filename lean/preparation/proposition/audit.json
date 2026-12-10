@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Increasing K preserves any previous witness because ε and the subset cardinality are positive.",
+      "clause": "uniform-constant",
+      "conclusion": "A witness K has to make the entire conditional statement hold in all finite groups.",
+      "definitions": "K measures linear error and appears with the same value in both subgroup bounds.",
+      "dependencies": "The uniformity comes from Lemma 1 on page 2 and is carried into the question on page 9.",
+      "hypotheses": "Strict positivity is stipulated in the manuscript and the target. The source permits a positive choice by increasing its uniform constant.",
+      "nonvacuity": "The constant still has to work when S is the whole group and the pair hypothesis holds for arbitrarily small positive ε.",
+      "quantifiers": "The existential real constant is outside every quantifier over G, S and ε.",
+      "scope_and_credit": "The original abelian lemma is credited to Sheffield and Xi. The target keeps its quantifier order for their generalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group and singleton subsets are included. The sample space S × S has positive size throughout the domain.",
+      "clause": "finite-group-and-subset",
+      "conclusion": "The generalization must provide the stated subgroup approximation for every such group and subset satisfying the product count.",
+      "definitions": "Finite G supplies finiteness, Group G supplies multiplication, and Set G supplies precisely a subset of the ambient group.",
+      "dependencies": "Every finite group admits a finite carrier model of Type, and all cardinalities and products used here are invariant under transport.",
+      "hypotheses": "The probability in Lemma 1 presupposes nonempty S so that two independent uniform draws are defined.",
+      "nonvacuity": "Taking S equal to any finite group gives full product closure, including for noncommutative G.",
+      "quantifiers": "After K is chosen, the target ranges over each finite carrier, group structure and nonempty subset.",
+      "scope_and_credit": "The source asks to extend the finite abelian lemma on page 2 to all finite groups on page 9. The subset remains arbitrary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes ε ≥ 1, when the probability lower bound follows from nonnegativity. The subgroup conclusion retains its stated inequalities.",
+      "clause": "positive-error",
+      "conclusion": "Each permitted ε yields the threshold 1 − ε and the two linear factors 1 ± Kε.",
+      "definitions": "The symbol ε represents the allowed fraction of unsuccessful ordered pairs.",
+      "dependencies": "The order and arithmetic are on ℝ, so both error factors use ordinary real subtraction and multiplication.",
+      "hypotheses": "The source and manuscript impose ε > 0, expressed by the premise 0 < ε in Lean.",
+      "nonvacuity": "Every positive ε is allowed when S is the whole group, and arbitrarily small positive inputs test the linear estimates.",
+      "quantifiers": "The universal real ε follows the choice of G and S and is within the scope of the fixed K.",
+      "scope_and_credit": "The positive error range is taken from the source statement of Lemma 1 on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal is part of the ordered sample space. A diagonal pair contributes to the count when its square belongs to S.",
+      "clause": "ordered-products",
+      "conclusion": "This finite subtype supplies the real-valued numerator in the target implication.",
+      "definitions": "The subtype consists exactly of (a,b) with a and b in S and the product ab in S, in the displayed order.",
+      "dependencies": "The size is Nat.card of a subtype of G × G. The ambient finiteness makes this the ordinary finite count.",
+      "hypotheses": "The first and second coordinates are sampled independently from the same nonempty S.",
+      "nonvacuity": "For a singleton identity subset the successful-pair subtype contains precisely the pair of two identities.",
+      "quantifiers": "The count ranges over every ordered pair p of elements of the chosen finite carrier.",
+      "scope_and_credit": "The multiplicative product implements the authors’ question about extending the additive probability condition to finite nonabelian groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the pair threshold is included. For ε ≥ 1 the right-hand side of the count inequality is nonpositive.",
+      "clause": "probability-threshold",
+      "conclusion": "The implication assumes a lower bound of 1 − ε on the success probability and then asks for a subgroup satisfying both estimates.",
+      "definitions": "The probability is the successful ordered-pair count divided by the total |S|². The source notation Pr uses this sampling space.",
+      "dependencies": "Cardinalities are cast into ℝ before multiplying or comparing, and the exponent 2 counts the two independent choices.",
+      "hypotheses": "Nonempty finite S gives |S|² > 0. Multiplication by that real number preserves the weak inequality and yields the Lean premise.",
+      "nonvacuity": "For a subgroup S all |S|² pairs are successful, so the threshold is attained or exceeded for every positive error.",
+      "quantifiers": "This premise applies for each finite G, nonempty S and positive ε within the scope of K.",
+      "scope_and_credit": "The threshold is the one in Lemma 1, with multiplication in the general finite group replacing addition in the abelian case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the trivial subgroup and G itself are eligible. If S is already a subgroup, H may equal S.",
+      "clause": "subgroup-witness",
+      "conclusion": "One subgroup must witness the conjunction of the order estimate and the intersection estimate.",
+      "definitions": "Subgroup G represents a subset of G with the identity and closure under multiplication and inversion.",
+      "dependencies": "The subgroup construction and its coercion to Set G use the same Group G instance fixed in the universal domain.",
+      "hypotheses": "The finite group, nonempty subset, positive error and pair threshold precede the existence of H.",
+      "nonvacuity": "With S equal to G, H equal to G witnesses both bounds for each positive K and ε.",
+      "quantifiers": "H is existential inside the implication and may depend on G, S and ε for the chosen global K.",
+      "scope_and_credit": "The source specifies a subgroup of the ambient group. The question extends this witness requirement to noncommutative group laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. If H is trivial its cardinality is one, which lies below the bound when |S| ≥ 1.",
+      "clause": "subgroup-order-bound",
+      "conclusion": "The cardinality of H is bounded above by (1 + Kε)|S|, with the plus sign and the weak ≤ direction from Lemma 1.",
+      "definitions": "Nat.card H is the cardinality of the subgroup carrier and is interpreted in the real inequality.",
+      "dependencies": "The same real K, ε and |S| occur in both conjuncts, and no separate error constant is introduced.",
+      "hypotheses": "The order bound is required whenever the ordered-pair threshold holds for this G, S and ε.",
+      "nonvacuity": "A subgroup input S gives the witness H = S and verifies the estimate on an actual family of inputs.",
+      "quantifiers": "The order estimate is the first conjunct for the single subgroup H chosen for this input.",
+      "scope_and_credit": "The upper bound is transcribed from Sheffield and Xi’s Lemma 1 in the finite-group extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If Kε ≥ 1, the right-hand side is nonpositive and the bound follows from the nonnegative cardinality.",
+      "clause": "intersection-bound",
+      "conclusion": "The bound is a lower bound of (1 − Kε)|S| with the minus sign and weak ≥ direction of Lemma 1.",
+      "definitions": "Coercing H to Set G and intersecting with S counts exactly the elements common to both carriers.",
+      "dependencies": "An actual set intersection is formed before taking Nat.card and casting into ℝ.",
+      "hypotheses": "The intersection estimate is required under the common ordered-pair threshold and the other quantified hypotheses.",
+      "nonvacuity": "For S equal to a subgroup and H equal to S, the intersection is all of S, so the bound holds for arbitrarily small positive errors.",
+      "quantifiers": "The second conjunct refers to the same existential H as the upper bound and the same global K.",
+      "scope_and_credit": "The intersection lower bound comes from the source lemma. Its generalization retains both estimates for the same subgroup.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83c85362f3f7e8fbbca64e45fc1476fceaec29c27ccad1a4c172854b466e5cc1",
+  "repository": "lean4human/L4H-20261210-030405-19BC-SheffieldXiNonabelianNearMultiplicativeClosure",
+  "reviewer_operation": "site-review-DL1TkEj1F0EvYFiYK8vHeFTscAhRJixHAij5Go-gQxs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete source proposition is obtained by reading the page 2 Lemma 1 statement together with the question in the paragraphs on pages 2 and 9. The constant, finite group, nonempty sampling domain, positive error, ordered-pair threshold, subgroup quantifier, order bound and intersection bound are all anchored in the frozen manuscript and Lean target. Positivity of |S|² makes the probability and count formulations equivalent. The page 2 abelian result and the related graph conclusion have their own source coordinates.",
+  "source_digest": "d93f84fc200bd2287737c1da387b6e865f87f927b11c0bafa20041fbb0ea4a68",
+  "target_id": "proposition"
+}
