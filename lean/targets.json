@@ -24,6 +24,30 @@
           "value": "这道题询问在任意有限群中，乘积落到子集之外的比例能否线性控制该子集与某个子群的偏差。作者指出，这一推广可用于将定理 4 的参数界推广到任意有限凯莱图。"
         }
       },
+      "review": {
+        "boundary_cases": "Uniform draws require a nonempty subset. Singletons, the trivial group, diagonal pairs, exact equality at the probability threshold and every strictly positive tolerance are included. At tolerance one and above the premise holds automatically.",
+        "correspondence": {
+          "conclusion": "There is one positive real constant uniform over the inputs. Under the probability premise one subgroup has order at most the subset size times one plus the constant times the tolerance, and overlap at least the subset size times one minus that same product.",
+          "correspondence": "The cardinality of the successful pair subtype is the numerator. The cardinality of the nonempty subset is positive, so multiplication by its square preserves the direction and equality of the hypothesis. Real casts, the subgroup witness and the two cardinality inequalities give the stated conclusion.",
+          "definitions": "The hypothesis counts successes in the uniform product experiment on a nonempty subset of a finite group. An ordered pair succeeds when its first entry times its second is in the subset. The subgroup intersection is the set of elements common to both carriers.",
+          "hypotheses": "For every finite group and every nonempty subset, the hypothesis applies at each strictly positive real tolerance whenever the success probability is at least one minus that tolerance.",
+          "reviewer": "site-review--jM8EBIbncb9UAXg4UVNvSxGL_ZJAtVCR0aqciEa7fk",
+          "scope": "The registration captures the authors’ group-theoretic question about Lemma 1. The abelian lemma supplies the estimates and the motivating Cayley-graph application belongs to Theorem 4. All group structures on finite carriers are allowed.",
+          "source_statement": "Section 1.1 on page 2 specifies the probability threshold and both subgroup bounds in Lemma 1. The next paragraph and the first two sentences of the final paragraph of Section 4.2 on page 9 ask whether those estimates hold in arbitrary finite groups."
+        },
+        "dependencies": "The source is the fixed Sheffield and Xi preprint dated 19 July 2025. The target uses finite cardinalities, Mathlib subgroup and set operations and real arithmetic. The replacement spells out the coercion of the intersection set to its element subtype.",
+        "domains": "The ambient carrier is finite and has a group structure. The subset can be any nonempty set of its elements. The common constant and the tolerance are real numbers required to be strictly positive.",
+        "evidence": {
+          "audit_sha256": "275e4afd596af1cfba3fa99ad723b95f8c5102e5bd443442cfc3613f2433e725",
+          "owner_pull_request": 2,
+          "proposal_sha256": "94ae589df938cdb8cb341f667fe4e164ef173715053bb2d42b1aea652589c2ec"
+        },
+        "nonvacuity": "Taking the whole finite group as the subset gives success probability one. The whole group as subgroup then meets both estimates even for arbitrarily small positive tolerances.",
+        "preparer": "site-publication-88e8a4caddeecf8f059da1724d82769057b3e19e",
+        "reviewer": "site-review--jM8EBIbncb9UAXg4UVNvSxGL_ZJAtVCR0aqciEa7fk",
+        "source_sha256": "4cde6b9905dfe1a66ef48b2b083f1b1db95c506f67293676eb663c22ed3ab78e",
+        "target_digest": "a1e368f25c8de40aa26548ae8534ea0de36e6297c74366de920688611584c8e0"
+      },
       "source": {
         "authors": [
           "Nathan S. Sheffield",
@@ -35,7 +59,7 @@
         "revision": "88e8a4caddeecf8f059da1724d82769057b3e19e",
         "sha256": "4cde6b9905dfe1a66ef48b2b083f1b1db95c506f67293676eb663c22ed3ab78e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a1e368f25c8de40aa26548ae8534ea0de36e6297c74366de920688611584c8e0"
     }
   }

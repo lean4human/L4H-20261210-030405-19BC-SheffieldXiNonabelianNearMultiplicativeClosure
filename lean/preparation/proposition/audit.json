@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded from the witness domain. A bound established with a uniform constant can be enlarged to a positive one because the tolerance is positive.",
+      "clause": "uniform-constant",
+      "conclusion": "The one witness must support the subgroup order upper bound and the overlap lower bound for every input satisfying the premise.",
+      "definitions": "The strict inequality on the real witness expresses a positive absolute constant, with the same witness used in both factors.",
+      "dependencies": "The target uses the real order and arithmetic. Enlarging the constant increases the order upper bound and decreases the overlap lower bound.",
+      "hypotheses": "No hypothesis on a particular group or tolerance precedes the choice of the constant. The local probability assumption appears later.",
+      "nonvacuity": "The whole-group example satisfies the probability premise at every positive tolerance, so the uniformity requirement applies even to arbitrarily small errors.",
+      "quantifiers": "The existential real constant is chosen before every group, subset and tolerance, so it is uniform across all these inputs.",
+      "scope_and_credit": "Uniformity comes from Lemma 1 on page 2. Sheffield and Xi retain the lemma as the benchmark when asking for the generalization on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group and singleton subsets qualify. Every finite group admits a finite small carrier up to isomorphism, and all stated counts are invariant under transport.",
+      "clause": "finite-group-and-subset",
+      "conclusion": "For each qualifying subset and tolerance the desired witness is a subgroup of that very group with both cardinality bounds.",
+      "definitions": "Finite supplies the finiteness condition, the local Group instance is the chosen group law, and Set G consists of subsets of its carrier.",
+      "dependencies": "Only the group operations and finiteness of the carrier are required here. The subgroup and pair expressions use that same group instance.",
+      "hypotheses": "The implication from S.Nonempty is the domain condition needed to take independent uniform samples from the subset.",
+      "nonvacuity": "A group always contains its identity, so its whole carrier is nonempty and is a concrete choice of subset within the quantified domain.",
+      "quantifiers": "After choosing the constant the target quantifies over each finite carrier, each group law on it and every subset of that group.",
+      "scope_and_credit": "Lemma 1 gives the finite abelian setting. The paragraph after its proof explicitly asks to extend it to nonabelian groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source assumes a strictly positive tolerance, including tolerance one and above. Zero is outside the stated domain.",
+      "clause": "positive-error",
+      "conclusion": "The order and overlap estimates use linear factors in the same tolerance, with the same previously chosen constant.",
+      "definitions": "The tolerance is a real parameter and the target uses the same value in the threshold and in both subgroup bounds.",
+      "dependencies": "The quantifier and the three inequalities are interpreted with the usual ordered real arithmetic.",
+      "hypotheses": "The hypothesis is strict positivity, followed by a weak lower bound on the probability of multiplicative closure.",
+      "nonvacuity": "With the subset equal to the whole group the probability is one, so there are admissible inputs at every positive tolerance.",
+      "quantifiers": "The tolerance is universally quantified after the group and subset, with positivity tested before the probability condition.",
+      "scope_and_credit": "The strict positivity condition comes directly from the statement of Lemma 1 on page 2 and survives the extension on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal pair is included among successes exactly when the square of its entry is in the subset. The count uses the order of the two coordinates.",
+      "clause": "ordered-products",
+      "conclusion": "The cardinality of the subtype is the number of successes used in the hypothesis that triggers existence of a subgroup.",
+      "definitions": "The counted subtype consists of pairs in the ambient product whose first coordinate, second coordinate and ordered product lie in the subset.",
+      "dependencies": "Finiteness of the ambient group gives finite cardinalities of the pair subtype and of the subset. The group instance supplies multiplication.",
+      "hypotheses": "For independent uniform draws every ordered pair of subset elements is equally likely, and only those with product in the subset contribute to successes.",
+      "nonvacuity": "For the singleton containing the identity there is one ordered pair, the diagonal pair, and its product is again the identity.",
+      "quantifiers": "Each sampled pair is ordered and ranges over two copies of the chosen subset, with both coordinates allowed to coincide.",
+      "scope_and_credit": "Page 2 samples two subset elements for additive closure, with the ordered-pair convention also explicit on page 7. Page 9 extends closure to group multiplication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the probability premise is allowed. From tolerance one upward, the right side of the real count inequality is nonpositive.",
+      "clause": "probability-threshold",
+      "conclusion": "The direction is a lower bound on the successful count. Satisfying the bound implies existence of a subgroup meeting both estimates.",
+      "definitions": "The size of the sample space is the square of the subset cardinality. The probability divides the successful pair count by this size.",
+      "dependencies": "This correspondence uses the finite cardinality count, its real cast and order preservation when multiplying by a positive real number.",
+      "hypotheses": "The nonempty finite subset has positive cardinality. Multiplying the probability inequality by its positive square yields the displayed Lean antecedent.",
+      "nonvacuity": "For the whole group, every pair is successful and the count is the full square, exhibiting inputs that satisfy even a threshold very close to one.",
+      "quantifiers": "The closure premise is imposed for each input group, subset and tolerance under the already chosen uniform constant.",
+      "scope_and_credit": "The probability threshold is from Lemma 1 on page 2. The fraction is its explicit finite ordered-pair form for the group operation in the original extension question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subgroup type permits both the trivial subgroup and the whole group. The source places no properness restriction on the witness.",
+      "clause": "subgroup-witness",
+      "conclusion": "Both estimates follow a single existential quantifier. They constrain the order and the overlap of the same subgroup.",
+      "definitions": "A witness of type Subgroup G is an actual subgroup of the ambient group, with a carrier closed under multiplication and inverses and containing the identity.",
+      "dependencies": "The subgroup type and its carrier coercions come from the Mathlib subgroup definitions and the chosen ambient group structure.",
+      "hypotheses": "The existence of a suitable subgroup is asserted whenever the nonempty subset and positive tolerance satisfy the closure premise.",
+      "nonvacuity": "When the chosen subset is the whole group, taking that group as the subgroup gives an explicit example satisfying both estimates.",
+      "quantifiers": "The subgroup is chosen after the group, subset, tolerance and the closure premise, so it may depend on these inputs.",
+      "scope_and_credit": "The subgroup witness is specified by the abelian Lemma 1 and retained by the authors’ proposed nonabelian extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the order bound is allowed. The target makes the comparison in the reals without taking a floor or rounding the factor.",
+      "clause": "subgroup-order-bound",
+      "conclusion": "The subgroup order is at most the subset size times the stated factor. The conjunction also requires the overlap estimate for that subgroup.",
+      "definitions": "The real cast of the subgroup cardinality counts its underlying set of elements. The factor is one plus the constant times the tolerance.",
+      "dependencies": "The target uses the subgroup carrier cardinality together with a natural-to-real cast and ordinary real multiplication and order.",
+      "hypotheses": "The size estimate is a consequent of the probability condition for the given nonempty subset and positive tolerance.",
+      "nonvacuity": "For the subset equal to the group, the subgroup equal to the group has order equal to the subset size and satisfies this upper bound.",
+      "quantifiers": "The upper bound is required for the subgroup already chosen under the global constant and this input tolerance.",
+      "scope_and_credit": "This is the first estimate of Lemma 1 on page 2, preserved with its upper-bound direction in the extension asked on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality accepts equality. When the product of the constant and tolerance reaches one, the lower bound is nonpositive and the order bound still applies.",
+      "clause": "intersection-bound",
+      "conclusion": "The overlap cardinality is at least the subset size times one minus the product of the constant and the tolerance, as in Lemma 1.",
+      "definitions": "The inner intersection is a set of ambient elements. The explicit sort coercion makes its element subtype the argument to the finite cardinality function.",
+      "dependencies": "The replacement makes the set intersection elaborate before counting its elements. This uses the set intersection operation on the group carrier and its coercion to a subtype.",
+      "hypotheses": "The counts refer to the subgroup and original subset of the given group, under the same positive tolerance and probability premise.",
+      "nonvacuity": "If the subset and subgroup are both the whole group, their common carrier has exactly the subset cardinality and meets this lower bound.",
+      "quantifiers": "The overlap estimate applies to the same subgroup, positive tolerance and uniform constant as the preceding order estimate.",
+      "scope_and_credit": "This is the second estimate on page 2. The replacement fixes the Lean carrier expression for the same overlap in the page 9 extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94ae589df938cdb8cb341f667fe4e164ef173715053bb2d42b1aea652589c2ec",
+  "repository": "lean4human/L4H-20261210-030405-19BC-SheffieldXiNonabelianNearMultiplicativeClosure",
+  "reviewer_operation": "site-review--jM8EBIbncb9UAXg4UVNvSxGL_ZJAtVCR0aqciEa7fk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lemma 1 on page 2 supplies the uniform constant, probability threshold, subgroup witness and both linear inequalities. The paragraph after the lemma and the final paragraph on page 9 identify the question as its extension to arbitrary finite groups. Independent uniform sampling presupposes a nonempty subset. Writing the group law multiplicatively and clearing the positive square of the subset size preserve the premise, including equality and all positive tolerances. The replacement counts the elements of the intersection of the same subgroup and subset. The motivation about Theorem 4 and the possible Balog–Szemerédi–Gowers approach are recorded at their separate coordinates in the paper.",
+  "source_digest": "4cde6b9905dfe1a66ef48b2b083f1b1db95c506f67293676eb663c22ed3ab78e",
+  "target_id": "proposition"
+}
