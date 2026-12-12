@@ -32,11 +32,11 @@
         "locator": "arXiv:2507.14473v1, §4.2, final paragraph after the proof of Lemma 1, printed and PDF p. 9. §1.1, Lemma 1 and the paragraph immediately after it, printed and PDF p. 2.",
         "path": "README.md",
         "prior_credit": "Sheffield and Xi give the linear bounds for finite abelian groups in Lemma 1 on p. 2 and prove that case in §4.2 on p. 9.",
-        "revision": "f196d6c4f31f0491e0e7981c05cba26c075e89ac",
-        "sha256": "d93f84fc200bd2287737c1da387b6e865f87f927b11c0bafa20041fbb0ea4a68"
+        "revision": "88e8a4caddeecf8f059da1724d82769057b3e19e",
+        "sha256": "4cde6b9905dfe1a66ef48b2b083f1b1db95c506f67293676eb663c22ed3ab78e"
       },
       "state": "preparing",
-      "target_digest": "51d1418bc56a60ca42c73f62913f4e52f54cdbbb06fa454858adcb0659af7187"
+      "target_digest": "a1e368f25c8de40aa26548ae8534ea0de36e6297c74366de920688611584c8e0"
     }
   }
 }
