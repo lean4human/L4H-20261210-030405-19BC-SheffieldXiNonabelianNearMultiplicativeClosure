@@ -13,4 +13,4 @@ def wishpool_target_prop : Prop :=
             (1 - ε) * (Nat.card S : ℝ) ^ 2 →
           ∃ H : Subgroup G,
             (Nat.card H : ℝ) ≤ (1 + K * ε) * (Nat.card S : ℝ) ∧
-            (Nat.card ((H : Set G) ∩ S) : ℝ) ≥ (1 - K * ε) * (Nat.card S : ℝ)
+            (Nat.card ↥((H : Set G) ∩ S) : ℝ) ≥ (1 - K * ε) * (Nat.card S : ℝ)
