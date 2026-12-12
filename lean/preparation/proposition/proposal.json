@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there an absolute constant $K>0$ with the following property?",
+      "id": "uniform-constant",
+      "lean_fragment": "∃ K : ℝ, 0 < K ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite group, let $S\\subseteq G$ be nonempty",
+      "id": "finite-group-and-subset",
+      "lean_fragment": "∀ (G : Type) (_ : Finite G) (instG : Group G),\n      letI : Group G := instG\n      ∀ (S : Set G), S.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $\\varepsilon>0$. Suppose that",
+      "id": "positive-error",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The numerator counts ordered pairs, including pairs with $a=b$, so the ratio is the probability for independently and uniformly sampled $a,b\\in S$.",
+      "id": "ordered-products",
+      "lean_fragment": "Nat.card {p : G × G // p.1 ∈ S ∧ p.2 ∈ S ∧ p.1 * p.2 ∈ S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\n\\frac{\\bigl|\\{(a,b)\\in S\\times S:ab\\in S\\}\\bigr|}{|S|^2}\\ge 1-\\varepsilon.\n",
+      "id": "probability-threshold",
+      "lean_fragment": "(Nat.card {p : G × G // p.1 ∈ S ∧ p.2 ∈ S ∧ p.1 * p.2 ∈ S} : ℝ) ≥\n            (1 - ε) * (Nat.card S : ℝ) ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be a subgroup $H\\le G$ satisfying",
+      "id": "subgroup-witness",
+      "lean_fragment": "∃ H : Subgroup G,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|H|\\le (1+K\\varepsilon)|S|",
+      "id": "subgroup-order-bound",
+      "lean_fragment": "(Nat.card H : ℝ) ≤ (1 + K * ε) * (Nat.card S : ℝ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|H\\cap S|\\ge (1-K\\varepsilon)|S|.",
+      "id": "intersection-bound",
+      "lean_fragment": "(Nat.card ↥((H : Set G) ∩ S) : ℝ) ≥ (1 - K * ε) * (Nat.card S : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88e8a4caddeecf8f059da1724d82769057b3e19e",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition counts ordered pairs whose product stays in the subset and states two simultaneous bounds on a single subgroup. One positive constant governs both bounds uniformly across all the groups, subsets and errors.",
+      "credit": "Nathan S. Sheffield and Zoe Xi state the abelian case in Lemma 1 on page 2 and prove it on page 9 of Graphs With the Same Edge Count in Each Neighborhood, the first arXiv version dated 19 July 2025. They ask about the extension immediately after the statement and after the proof.",
+      "motivation": "Sheffield and Xi ask whether the fraction of products that leave a subset still controls its deviation from a subgroup by a linear estimate in arbitrary finite groups. They point to an extension of their bound for triangle-regular Cayley graphs.",
+      "statement": "Is there an absolute constant $K>0$ with the following property? Let $G$ be any finite group, let $S\\subseteq G$ be nonempty, and let $\\varepsilon>0$. Suppose that\n$$\n\\frac{\\bigl|\\{(a,b)\\in S\\times S:ab\\in S\\}\\bigr|}{|S|^2}\\ge 1-\\varepsilon.\n$$\nMust there be a subgroup $H\\le G$ satisfying\n$$\n|H|\\le (1+K\\varepsilon)|S|\n\\qquad\\text{and}\\qquad\n|H\\cap S|\\ge (1-K\\varepsilon)|S|.\n$$",
+      "title": "Nearly multiplicatively closed sets in finite groups (Sheffield–Xi Lemma 1)"
+    },
+    "zh": {
+      "contribution": "登记命题以乘积仍留在子集中的有序对数量表达抽样概率。两个线性界由同一个子群同时满足，并对所有群、子集和误差共用一个正的常数。",
+      "credit": "Nathan S. Sheffield 与 Zoe Xi 在 2025 年 7 月 19 日的论文首个 arXiv 版本第 2 页陈述阿贝尔群情形的引理 1，在第 9 页给出证明，并在引理及其证明后的段落中提出有限群推广。",
+      "motivation": "Sheffield 与 Xi 询问，在任意有限群中，乘积落到子集之外的比例能否线性控制该子集与某个子群的偏差。作者指出，这一推广可用于扩展三角正则凯莱图的参数界。",
+      "statement": "是否存在绝对常数 $K>0$，使下述结论成立？设 $G$ 为任意有限群，$S\\subseteq G$ 非空，$\\varepsilon>0$。假设\n$$\n\\frac{\\bigl|\\{(a,b)\\in S\\times S:ab\\in S\\}\\bigr|}{|S|^2}\\ge 1-\\varepsilon.\n$$\n是否必存在子群 $H\\le G$，满足\n$$\n|H|\\le (1+K\\varepsilon)|S|,\\qquad\n|H\\cap S|\\ge (1-K\\varepsilon)|S|.\n$$",
+      "title": "有限群中近乎乘法封闭的集合（Sheffield–Xi 引理 1 的推广）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-030405-19BC-SheffieldXiNonabelianNearMultiplicativeClosure",
+  "review_scope": {
+    "boundary_cases": "Uniform draws require a nonempty subset. Singletons, the trivial group, diagonal pairs, exact equality at the probability threshold and every strictly positive tolerance are included. At tolerance one and above the premise holds automatically.",
+    "correspondence": {
+      "conclusion": "There is one positive real constant uniform over the inputs. Under the probability premise one subgroup has order at most the subset size times one plus the constant times the tolerance, and overlap at least the subset size times one minus that same product.",
+      "correspondence": "The cardinality of the successful pair subtype is the numerator. The cardinality of the nonempty subset is positive, so multiplication by its square preserves the direction and equality of the hypothesis. Real casts, the subgroup witness and the two cardinality inequalities give the stated conclusion.",
+      "definitions": "The hypothesis counts successes in the uniform product experiment on a nonempty subset of a finite group. An ordered pair succeeds when its first entry times its second is in the subset. The subgroup intersection is the set of elements common to both carriers.",
+      "hypotheses": "For every finite group and every nonempty subset, the hypothesis applies at each strictly positive real tolerance whenever the success probability is at least one minus that tolerance.",
+      "reviewer": "site-review--jM8EBIbncb9UAXg4UVNvSxGL_ZJAtVCR0aqciEa7fk",
+      "scope": "The registration captures the authors’ group-theoretic question about Lemma 1. The abelian lemma supplies the estimates and the motivating Cayley-graph application belongs to Theorem 4. All group structures on finite carriers are allowed.",
+      "source_statement": "Section 1.1 on page 2 specifies the probability threshold and both subgroup bounds in Lemma 1. The next paragraph and the first two sentences of the final paragraph of Section 4.2 on page 9 ask whether those estimates hold in arbitrary finite groups."
+    },
+    "dependencies": "The source is the fixed Sheffield and Xi preprint dated 19 July 2025. The target uses finite cardinalities, Mathlib subgroup and set operations and real arithmetic. The replacement spells out the coercion of the intersection set to its element subtype.",
+    "domains": "The ambient carrier is finite and has a group structure. The subset can be any nonempty set of its elements. The common constant and the tolerance are real numbers required to be strictly positive.",
+    "nonvacuity": "Taking the whole finite group as the subset gives success probability one. The whole group as subgroup then meets both estimates even for arbitrarily small positive tolerances.",
+    "preparer": "site-publication-88e8a4caddeecf8f059da1724d82769057b3e19e",
+    "reviewer": "site-review--jM8EBIbncb9UAXg4UVNvSxGL_ZJAtVCR0aqciEa7fk",
+    "source_sha256": "4cde6b9905dfe1a66ef48b2b083f1b1db95c506f67293676eb663c22ed3ab78e",
+    "target_digest": "a1e368f25c8de40aa26548ae8534ea0de36e6297c74366de920688611584c8e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathan S. Sheffield",
+      "Zoe Xi"
+    ],
+    "locator": "arXiv:2507.14473v1, §4.2, final paragraph after the proof of Lemma 1, printed and PDF p. 9. §1.1, Lemma 1 and the paragraph immediately after it, printed and PDF p. 2.",
+    "path": "README.md",
+    "prior_credit": "Sheffield and Xi give the linear bounds for finite abelian groups in Lemma 1 on p. 2 and prove that case in §4.2 on p. 9.",
+    "revision": "88e8a4caddeecf8f059da1724d82769057b3e19e",
+    "sha256": "4cde6b9905dfe1a66ef48b2b083f1b1db95c506f67293676eb663c22ed3ab78e"
+  },
+  "source_digest": "4cde6b9905dfe1a66ef48b2b083f1b1db95c506f67293676eb663c22ed3ab78e",
+  "sources": {
+    "README.md": {
+      "sha256": "4cde6b9905dfe1a66ef48b2b083f1b1db95c506f67293676eb663c22ed3ab78e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Subgroup.Defs\nimport Mathlib.Data.Real.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- The multiplicative extension of Sheffield–Xi Lemma 1 to all finite groups. -/\ndef wishpool_target_prop : Prop :=\n  ∃ K : ℝ, 0 < K ∧\n    ∀ (G : Type) (_ : Finite G) (instG : Group G),\n      letI : Group G := instG\n      ∀ (S : Set G), S.Nonempty →\n        ∀ ε : ℝ, 0 < ε →\n          (Nat.card {p : G × G // p.1 ∈ S ∧ p.2 ∈ S ∧ p.1 * p.2 ∈ S} : ℝ) ≥\n            (1 - ε) * (Nat.card S : ℝ) ^ 2 →\n          ∃ H : Subgroup G,\n            (Nat.card H : ℝ) ≤ (1 + K * ε) * (Nat.card S : ℝ) ∧\n            (Nat.card ↥((H : Set G) ∩ S) : ℝ) ≥ (1 - K * ε) * (Nat.card S : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "a1e368f25c8de40aa26548ae8534ea0de36e6297c74366de920688611584c8e0"
+  },
+  "target_id": "proposition"
+}
